@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Aethergotchi Design Editor
+  </title>
+  <link href="style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <main>
+   <header>
+    <div>
+     <h1>
+      Design Editor
+     </h1>
+    </div>
+    <a href="index.html">
+     Game
+    </a>
+   </header>
+   <div class="layout">
+    <section class="panel stack">
+     <h2>
+      Design Files
+     </h2>
+     <label>
+      Open Design PNG
+      <input accept="image/png" id="openSkin" type="file"/>
+     </label>
+     <label>
+      Mask (70 × 90, exact mask colors)
+      <input accept="image/png" id="formFile" type="file"/>
+     </label>
+     <label>
+      Primary Image (70 × 90)
+      <input accept="image/png" id="primaryFile" type="file"/>
+     </label>
+     <label>
+      Secondary Image (optional, 70 × 90)
+      <input accept="image/png" id="secondaryFile" type="file"/>
+     </label>
+     <button id="clearSecond">
+      Remove Secondary Image
+     </button>
+     <small id="secondStatus">
+     </small>
+     <label>
+      Display Texture (optional, 136 × 136)
+      <input accept="image/png" id="displayFile" type="file"/>
+     </label>
+     <button id="clearDisplay">
+      Remove Display Texture
+     </button>
+     <small id="displayStatus">
+     </small>
+     <hr/>
+     <label>
+      Design Name
+      <input id="name" maxlength="80" type="text"/>
+     </label>
+     <label>
+      File version
+      <input id="fileVersion" type="number" min="1" max="9999" step="1" value="1"/>
+     </label>
+     <div class="columns">
+      <label>
+       Outline
+       <input id="outline" type="color"/>
+      </label>
+      <label>
+       LCD Background
+       <input id="lcdBg" type="color"/>
+      </label>
+      <label>
+       LCD-Pixel
+       <input id="lcdInk" type="color"/>
+      </label>
+     </div>
+     <div class="row">
+      <button id="exportSkin">
+       Export Design PNG
+      </button>
+      <button id="exportPreview">
+       Preview PNG
+      </button>
+      <button id="exportJSON">
+       Metadata JSON
+      </button>
+      <button id="reset">
+       Default
+      </button>
+     </div>
+     <p id="msg" role="status">
+     </p>
+    </section>
+    <div class="stack">
+     <section class="panel">
+      <h2>
+       Live Composition
+      </h2>
+      <div class="row" style="align-items:start;gap:20px">
+       <figure>
+        <div class="checker large">
+         <canvas id="result">
+         </canvas>
+        </div>
+        <figcaption id="metaInfo">
+        </figcaption>
+       </figure>
+       <figure>
+        <div class="checker one-to-one">
+         <canvas id="preview1x">
+         </canvas>
+        </div>
+        <figcaption>
+         PNG Preview x1
+        </figcaption>
+       </figure>
+       <div class="stack">
+        <label class="row">
+         <input id="demo" type="checkbox"/>
+         LCD-Demo
+        </label>
+       </div>
+      </div>
+     </section>
+     <section class="panel">
+      <h2>
+       Source Data
+      </h2>
+      <div class="row">
+       <label>
+        Mask Brush
+        <select id="brush">
+         <option value="none">
+          Off
+         </option>
+         <option value="W">
+          Image
+         </option>
+         <option value="B">
+          Light
+         </option>
+         <option value="G">
+          Dark
+         </option>
+         <option value="C">
+          Secondary Image
+         </option>
+         <option value="K">
+          Outline
+         </option>
+         <option value=".">
+          Transparent
+         </option>
+        </select>
+       </label>
+       <button id="undoMask">
+        Undo
+       </button>
+      </div>
+      <div class="canvasgrid">
+       <figure>
+        <div class="checker mini">
+         <canvas id="form">
+         </canvas>
+        </div>
+        <figcaption>
+         Mask + Buttons
+        </figcaption>
+       </figure>
+       <figure>
+        <div class="checker mini">
+         <canvas id="primary">
+         </canvas>
+        </div>
+        <figcaption>
+         Primary Image
+        </figcaption>
+       </figure>
+       <figure>
+        <div class="checker mini">
+         <canvas id="secondary">
+         </canvas>
+        </div>
+        <figcaption>
+         Secondary Image
+        </figcaption>
+       </figure>
+       <figure>
+        <div class="checker display-texture">
+         <canvas id="displayTexture">
+         </canvas>
+        </div>
+        <figcaption>
+         Display Texture
+        </figcaption>
+       </figure>
+      </div>
+     </section>
+     <section class="panel stack">
+      <h2>
+       Button Centers
+      </h2>
+      <div class="row">
+       A
+       <input aria-label="A X" id="x0" max="69" min="0" type="number"/>
+       <input aria-label="A Y" id="y0" max="89" min="0" type="number"/>
+       B
+       <input aria-label="B X" id="x1" max="69" min="0" type="number"/>
+       <input aria-label="B Y" id="y1" max="89" min="0" type="number"/>
+       C
+       <input aria-label="C X" id="x2" max="69" min="0" type="number"/>
+       <input aria-label="C Y" id="y2" max="89" min="0" type="number"/>
+      </div>
+      <button id="applyButtons">
+       Apply Coordinates
+      </button>
+      <label>
+       Alternatively, click the mask to place buttons
+       <select id="placeMode">
+        <option value="none">
+         Off
+        </option>
+        <option value="0">
+         A Place
+        </option>
+        <option value="1">
+         B Place
+        </option>
+        <option value="2">
+         C Place
+        </option>
+       </select>
+      </label>
+     </section>
+     <section class="panel stack">
+      <h2>
+       Mask as JSON
+      </h2>
+      <textarea aria-label="Sparse Mask" id="maskText" spellcheck="false"></textarea>
+      <button id="applyMask">
+       Apply Mask JSON
+      </button>
+     </section>
+    </div>
+   </div>
+  </main>
+  <script src="src/data.js">
+  </script>
+  <script src="src/skin.js">
+  </script>
+  <script src="src/editor.js">
+  </script>
+ </body>
+</html>
+

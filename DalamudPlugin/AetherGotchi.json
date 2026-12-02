@@ -1,0 +1,8 @@
+{
+  "Author": "AetherGotchi",
+  "Name": "AetherGotchi",
+  "Punchline": "A small virtual pet on your screen.",
+  "Description": "Persistent virtual pet with offline progression and a design library.",
+  "ApplicableVersion": "any",
+  "Tags": ["pet", "simulation"]
+}
