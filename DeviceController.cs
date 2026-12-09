@@ -21,12 +21,13 @@ public sealed class DeviceController
     private DateTime roundUntil;
     private bool roundLocked;
     private int roundStage;
+    private int armedMenuIcon = -1;
 
     public DeviceController(PetSimulation simulation, Func<PetState> pet, Action<string> sound, Action save)
     { this.simulation = simulation; this.pet = pet; this.sound = sound; this.save = save; }
 
-    public void Home()
-    { Screen = "HOME"; Selection = -1; Direction = null; roundLocked = false; animation = null; }
+    public void Home(bool clearSelection = false)
+    { Screen = "HOME"; if (clearSelection) Selection = -1; armedMenuIcon = -1; Direction = null; roundLocked = false; animation = null; }
     public void Animate(string kind, string previous = "")
     { animation = new DisplayAnimation(kind, previous, Stopwatch.GetTimestamp(), AnimationTiming.Duration(kind)); }
     public DisplayAnimationFrame? ActiveAnimation()
@@ -61,6 +62,7 @@ public sealed class DeviceController
     public void Press(int button)
     {
         var s = pet(); var key = "ABC"[button];
+        armedMenuIcon = -1;
         animation = null;
         if (Screen == "CLOCK_SET")
         {
@@ -97,7 +99,7 @@ public sealed class DeviceController
         else if (Screen == "RESULT") { if (key == 'C') Home(); else StartGame(); }
         else
         {
-            if (key == 'A') Selection = (Selection + 1) % 7;
+            if (key == 'A') Selection = Selection >= 6 ? -1 : Selection + 1;
             else if (key == 'C') Selection = -1;
             else if (Selection < 0) Screen = "CLOCK";
             else if (s.Phase == "EGG") { Home(); sound("refuse"); return; }
@@ -117,13 +119,27 @@ public sealed class DeviceController
         }
         sound("button"); save();
     }
-    public void Chord(Action reset)
+    public void ClickMenuIcon(int index)
     {
-        var s = pet();
-        animation = null;
-        if (s.Phase == "DEAD")
-        { reset(); Home(); DeadAge = false; }
-        else if (Screen == "CLOCK") Screen = "CLOCK_SET";
+        if (index is < 0 or > 6 || pet().Phase == "DEAD") return;
+        if (Screen == "HOME" && Selection == index && armedMenuIcon == index)
+        {
+            Press(1);
+            return;
+        }
+        Home();
+        Selection = index;
+        armedMenuIcon = index;
+        sound("button");
+        save();
+    }
+    public void Rebirth(Action reset)
+    {
+        if (pet().Phase != "DEAD") return;
+        reset();
+        Home(true);
+        DeadAge = false;
+        Animate("REBIRTH");
         save();
     }
 }

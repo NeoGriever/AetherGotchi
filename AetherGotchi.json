@@ -1,6 +1,9 @@
 {
   "Author": "AetherGotchi",
   "Name": "AetherGotchi",
+  "InternalName": "AetherGotchi",
+  "AssemblyVersion": "0.1.0.0",
+  "DalamudApiLevel": 15,
   "Punchline": "A small virtual pet on your screen.",
   "Description": "Persistent virtual pet with offline progression and a design library.",
   "ApplicableVersion": "any",

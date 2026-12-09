@@ -1,6 +1,7 @@
-node_modules/
+bin/
+obj/
 dist/
-DalamudPlugin/bin/
-DalamudPlugin/obj/
+node_modules/
 .venv/
 .DS_Store
+themes/

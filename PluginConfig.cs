@@ -10,6 +10,8 @@ public sealed class PluginConfig : IPluginConfiguration
     public float X { get; set; } = 100f;
     public float Y { get; set; } = 100f;
     public string DesignFile { get; set; } = "Tiger_Classic_v1.png";
+    public bool ClickableMenuIcons { get; set; }
+    public bool PinToTop { get; set; }
     public List<string> FavoriteDesigns { get; set; } = new();
     public PetState Pet { get; set; } = new();
 }

@@ -7,11 +7,13 @@ public static class AnimationTiming
     public const int FeedingSteps = 6;
     public const int CareStepMs = 400;
     public const int EvolutionStepMs = 350;
+    public const int RebirthDurationMs = 1400;
 
     public static int Duration(string kind) => kind switch
     {
         "MEAL" or "SNACK" => FeedingStepMs * FeedingSteps,
         "EVOLUTION" or "HATCH" => EvolutionStepMs * 6,
+        "REBIRTH" => RebirthDurationMs,
         _ => CareStepMs * 4
     };
 
