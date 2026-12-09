@@ -1,5 +1,7 @@
 # AetherGotchi Dalamud Plugin
 
+<img src="images/icon.png" alt="AetherGotchi logo" width="160">
+
 Build with `dotnet build AetherGotchi.csproj -c Debug --no-restore`. The device is drawn in its transparent ImGui window with integer pixel scaling, so it follows Dalamud's window order and its context menu appears above it. Input passes through pixels outside the design ID mask. Drag the casing to move it. Click A, B, or C to control the pet. Right click the casing to open Hide, Scale, Design, and Settings.
 
 `/gotchi` and Dalamud's Open button toggle the device. `/gotchi settings` opens Settings. Settings provide x1 through x5 scaling, volume, and a progress reset guarded by Ctrl+Shift. The context menu opens the Design Gallery.
