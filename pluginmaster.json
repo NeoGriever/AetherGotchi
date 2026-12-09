@@ -1,0 +1,27 @@
+[
+  {
+    "Author": "AetherGotchi",
+    "Name": "AetherGotchi",
+    "Punchline": "A small virtual pet on your screen.",
+    "Description": "Persistent virtual pet with offline progression and a design library.",
+    "InternalName": "AetherGotchi",
+    "Tags": [
+      "pet",
+      "simulation"
+    ],
+    "RepoUrl": "https://github.com/NeoGriever/AetherGotchi",
+    "ApplicableVersion": "any",
+    "DalamudApiLevel": 15,
+    "TestingDalamudApiLevel": 15,
+    "IsHide": "False",
+    "IsTestingExclusive": false,
+    "DownloadCount": 0,
+    "IconUrl": "https://raw.githubusercontent.com/NeoGriever/AetherGotchi/main/plugins/AetherGotchi/icon.png",
+    "DownloadLinkInstall": "https://github.com/NeoGriever/AetherGotchi/raw/main/plugins/AetherGotchi/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/NeoGriever/AetherGotchi/raw/main/plugins/AetherGotchi/latest.zip",
+    "AssemblyVersion": "0.1.0.1",
+    "TestingAssemblyVersion": "0.1.0.1",
+    "DownloadLinkTesting": "https://github.com/NeoGriever/AetherGotchi/raw/main/plugins/AetherGotchi/latest.zip",
+    "LastUpdate": 1796820904
+  }
+]
