@@ -39,11 +39,11 @@
           "NAudio.Core": "2.3.0"
         }
       },
-      "SixLabors.ImageSharp": {
+      "StbImageNext": {
         "type": "Direct",
-        "requested": "[3.2.1, )",
-        "resolved": "3.2.1",
-        "contentHash": "Pn+qzDddrcEouvh0MXZ/2ySXunxnbg5lclaFikz+sTAS9DVp4trtEE7VrUJ6N0IRk9gHbLAwSB4qW+HpEkip2g=="
+        "requested": "[1.2.2, )",
+        "resolved": "1.2.2",
+        "contentHash": "nhQYFv2cRpNoe6OC1/fyLh8rKwQQh3hqjBRsEe6zp0iJF8KTFHMeRY/GWM3k25DqMgns66RE4bsO6CeToakwEw=="
       },
       "NVorbis": {
         "type": "Transitive",

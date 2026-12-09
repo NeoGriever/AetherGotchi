@@ -19,9 +19,9 @@
     "IconUrl": "https://raw.githubusercontent.com/NeoGriever/AetherGotchi/main/plugins/AetherGotchi/icon.png",
     "DownloadLinkInstall": "https://github.com/NeoGriever/AetherGotchi/raw/main/plugins/AetherGotchi/latest.zip",
     "DownloadLinkUpdate": "https://github.com/NeoGriever/AetherGotchi/raw/main/plugins/AetherGotchi/latest.zip",
-    "AssemblyVersion": "0.1.0.2",
-    "TestingAssemblyVersion": "0.1.0.2",
+    "AssemblyVersion": "0.1.0.3",
+    "TestingAssemblyVersion": "0.1.0.3",
     "DownloadLinkTesting": "https://github.com/NeoGriever/AetherGotchi/raw/main/plugins/AetherGotchi/latest.zip",
-    "LastUpdate": 1796823128
+    "LastUpdate": 1796823974
   }
 ]

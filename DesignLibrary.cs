@@ -5,8 +5,6 @@ using System.Text.RegularExpressions;
 using System.Text;
 using System.Text.Json;
 using System.Security.Cryptography;
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.PixelFormats;
 
 namespace AetherGotchi;
 
@@ -80,12 +78,12 @@ public sealed class DesignLibrary
     {
         var bytes = File.ReadAllBytes(path);
         if (bytes.Length > 2_000_000) throw new InvalidDataException("Design too large");
-        using var preview = Image.Load<Rgba32>(bytes);
+        var preview = PngImage.Decode(bytes, 130, 150);
         if (preview.Width < 1 || preview.Width > 130 || preview.Height < 1 || preview.Height > 150)
             throw new InvalidDataException("Preview size");
         DesignMetadata meta;
         try { meta = ReadMetadata(bytes); }
-        catch (InvalidDataException) when (preview.Width == 70)
+        catch (InvalidDataException) when (preview.Width == 70 && preview.Height == 90)
         {
             var left = 70; var top = 90; var right = -1; var bottom = -1;
             var hitMask = new bool[130 * 150];
@@ -95,24 +93,22 @@ public sealed class DesignLibrary
                   left = Math.Min(left, x); top = Math.Min(top, y);
                   right = Math.Max(right, x); bottom = Math.Max(bottom, y); }
             if (right < left) throw new InvalidDataException("Empty design");
-            using var texture = new Image<Rgba32>(136, 136);
+            var texture = new PngImage(136, 136);
             for (var y = 0; y < 136; y++) for (var x = 0; x < 136; x++)
                 texture[x, y] = preview[fallbackMetadata.LcdX - 30 + x / 4,
                     fallbackMetadata.LcdY - 30 + y / 4];
-            using var stream = new MemoryStream();
-            texture.SaveAsPng(stream);
             meta = fallbackMetadata with { BodyX = left + 30, BodyY = top + 30,
                 BodyWidth = right - left + 1, BodyHeight = bottom - top + 1,
-                DisplayTexturePng = stream.ToArray(), HitMask = hitMask };
+                DisplayTexturePng = texture.Encode(), HitMask = hitMask, PreviewCropped = false };
         }
-        using var display = meta.DisplayTexturePng is null ? null : Image.Load<Rgba32>(meta.DisplayTexturePng);
+        var display = meta.DisplayTexturePng is null ? null : PngImage.Decode(meta.DisplayTexturePng, 136, 136);
         if (display is not null && (display.Width != 136 || display.Height != 136))
             throw new InvalidDataException("Display texture size");
         if (meta.ButtonTextures is not null)
             foreach (var textureBytes in meta.ButtonTextures)
             {
                 if (textureBytes is null) continue;
-                using var button = Image.Load<Rgba32>(textureBytes);
+                var button = PngImage.Decode(textureBytes, 4, 4);
                 if (button.Width != 4 || button.Height != 4) throw new InvalidDataException("Button texture size");
             }
         var displayRuns = Enumerable.Range(1, 5).ToDictionary(scale => scale,
@@ -121,7 +117,7 @@ public sealed class DesignLibrary
             BuildButtonMasks(preview, meta));
     }
 
-    private static bool[][] BuildButtonMasks(Image<Rgba32> preview, DesignMetadata meta)
+    private static bool[][] BuildButtonMasks(PngImage preview, DesignMetadata meta)
     {
         var offsetX = meta.PreviewCropped ? meta.BodyX : preview.Width == 70 ? 30 : 0;
         var offsetY = meta.PreviewCropped ? meta.BodyY : preview.Height == 90 ? 30 : 0;
@@ -131,7 +127,7 @@ public sealed class DesignLibrary
             masks[i] = new bool[16];
             var textureBytes = meta.ButtonTextures is { Length: > 0 } textures
                 ? textures[Math.Min(i, textures.Length - 1)] : null;
-            using var texture = textureBytes is null ? null : Image.Load<Rgba32>(textureBytes);
+            var texture = textureBytes is null ? null : PngImage.Decode(textureBytes, 4, 4);
             for (var y = 0; y < 4; y++) for (var x = 0; x < 4; x++)
             {
                 var button = meta.Buttons[i];
@@ -145,7 +141,7 @@ public sealed class DesignLibrary
         return masks;
     }
 
-    private static PixelRun[] BuildPreviewRuns(Image<Rgba32> image, DesignMetadata meta)
+    private static PixelRun[] BuildPreviewRuns(PngImage image, DesignMetadata meta)
     {
         var runs = new List<PixelRun>();
         var offset = meta.PreviewCropped ? meta.BodyX : image.Width == 70 ? 30 : 0;
@@ -161,7 +157,7 @@ public sealed class DesignLibrary
         return runs.ToArray();
     }
 
-    private static PixelRun[] BuildDisplayRuns(DesignMetadata meta, Image<Rgba32>? texture, int scale)
+    private static PixelRun[] BuildDisplayRuns(DesignMetadata meta, PngImage? texture, int scale)
     {
         var runs = new List<PixelRun>();
         var size = 34 * scale;
@@ -243,11 +239,10 @@ public sealed class DesignLibrary
             try
             {
                 ReadMetadata(data);
-                using var preview = Image.Load<Rgba32>(data);
+                PngImage.Decode(data, 130, 150);
                 await File.WriteAllBytesAsync(path, data, cancellationToken);
             }
             catch (InvalidDataException) { }
-            catch (SixLabors.ImageSharp.UnknownImageFormatException) { }
         }
     }
 
