@@ -20,7 +20,6 @@ public sealed class DeviceRenderer
     private float scaleMenuStep;
     private float scaleMenuInset;
     private bool changedPosition;
-    private bool contextMenuOpen;
     private static readonly long ClockOrigin = Stopwatch.GetTimestamp();
     public DeviceRenderer(string spriteDirectory)
     {
@@ -42,11 +41,10 @@ public sealed class DeviceRenderer
         return image;
     }
     public void CancelInput()
-    { dragging = false; dragStarted = false; pressed = -1; pressedIcon = -1; middlePressedAt = 0; changedPosition = false; contextMenuOpen = false; }
+    { dragging = false; dragStarted = false; pressed = -1; pressedIcon = -1; middlePressedAt = 0; changedPosition = false; }
 
     public void Draw(PluginConfig config, Design design, DeviceController ui, Action<int> button,
-        Action rebirth, Action hide, Action<int> setScale, Action openGallery, Action openSettings, Action moved,
-        bool dialogOpen)
+        Action rebirth, Action hide, Action<int> setScale, Action openGallery, Action openSettings, Action moved)
     {
         var scale = Math.Clamp((int)MathF.Round(config.Scale), 1, 5);
         var meta = design.Metadata;
@@ -62,13 +60,11 @@ public sealed class DeviceRenderer
             mouse.X < origin.X + size.X && mouse.Y < origin.Y + size.Y;
         ImGui.SetNextWindowPos(origin, ImGuiCond.Always);
         ImGui.SetNextWindowSize(size, ImGuiCond.Always);
-        if (config.PinToTop && !contextMenuOpen && !dialogOpen) ImGui.SetNextWindowFocus();
         ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, Vector2.Zero);
         ImGui.PushStyleVar(ImGuiStyleVar.WindowBorderSize, 0f);
         var flags = ImGuiWindowFlags.NoDecoration | ImGuiWindowFlags.NoBackground |
             ImGuiWindowFlags.NoMove | ImGuiWindowFlags.NoSavedSettings |
             ImGuiWindowFlags.NoScrollWithMouse;
-        if (config.PinToTop) flags |= ImGuiWindowFlags.NoNavFocus;
         if (insideWindow && !opaque && !dragging && pressed < 0 && pressedIcon < 0)
             flags |= ImGuiWindowFlags.NoInputs;
         var hovered = false;
@@ -151,7 +147,6 @@ public sealed class DeviceRenderer
                 if (ImGui.MenuItem("Settings ...")) openSettings();
                 ImGui.EndPopup();
             }
-            contextMenuOpen = ImGui.IsPopupOpen("##AetherGotchiContext");
             ImGui.PopStyleVar(3);
         }
         ImGui.End();

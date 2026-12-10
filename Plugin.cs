@@ -126,7 +126,7 @@ public sealed class Plugin : IDalamudPlugin
             renderer.Draw(config, design, controller, controller.Press,
                 () => controller.Rebirth(() => config.Pet = simulation.Fresh(DateTime.UtcNow)),
                 () => { visible = false; renderer.CancelInput(); },
-                SetScale, OpenGallery, OpenSettings, Save, settings || gallery);
+                SetScale, OpenGallery, OpenSettings, Save);
         if (settings) DrawSettings();
         if (gallery) DrawGallery();
     }
@@ -151,7 +151,6 @@ public sealed class Plugin : IDalamudPlugin
 
     private void DrawSettings()
     {
-        if (config.PinToTop) ImGui.SetNextWindowFocus();
         if (!ImGui.Begin("AetherGotchi Settings", ref settings, ImGuiWindowFlags.AlwaysAutoResize)) { ImGui.End(); return; }
         ImGui.TextUnformatted("Scale");
         for (var scale = 1; scale <= 5; scale++)
@@ -167,9 +166,6 @@ public sealed class Plugin : IDalamudPlugin
         var clickableMenuIcons = config.ClickableMenuIcons;
         if (ImGui.Checkbox("Clickable menu icons", ref clickableMenuIcons))
         { config.ClickableMenuIcons = clickableMenuIcons; renderer.CancelInput(); Save(); }
-        var pinToTop = config.PinToTop;
-        if (ImGui.Checkbox("Pin to top", ref pinToTop))
-        { config.PinToTop = pinToTop; Save(); }
         if (ImGui.GetIO().KeyCtrl && ImGui.GetIO().KeyShift && ImGui.Button("Reset Progress"))
         { config.Pet = simulation.Fresh(DateTime.UtcNow); controller.Home(true); renderer.CancelInput(); Save(); }
         ImGui.End();
@@ -177,7 +173,6 @@ public sealed class Plugin : IDalamudPlugin
 
     private void DrawGallery()
     {
-        if (config.PinToTop && !settings) ImGui.SetNextWindowFocus();
         var ordered = designs.Designs.OrderByDescending(d => config.FavoriteDesigns.Contains(DesignLibrary.Family(d.File)))
             .ThenBy(d => d.File, StringComparer.OrdinalIgnoreCase).ToArray();
         const float gap = 6f;
