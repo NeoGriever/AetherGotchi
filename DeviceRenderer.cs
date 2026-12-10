@@ -45,7 +45,8 @@ public sealed class DeviceRenderer
     { dragging = false; dragStarted = false; pressed = -1; pressedIcon = -1; middlePressedAt = 0; changedPosition = false; contextMenuOpen = false; }
 
     public void Draw(PluginConfig config, Design design, DeviceController ui, Action<int> button,
-        Action rebirth, Action hide, Action<int> setScale, Action openGallery, Action openSettings, Action moved)
+        Action rebirth, Action hide, Action<int> setScale, Action openGallery, Action openSettings, Action moved,
+        bool dialogOpen)
     {
         var scale = Math.Clamp((int)MathF.Round(config.Scale), 1, 5);
         var meta = design.Metadata;
@@ -61,7 +62,7 @@ public sealed class DeviceRenderer
             mouse.X < origin.X + size.X && mouse.Y < origin.Y + size.Y;
         ImGui.SetNextWindowPos(origin, ImGuiCond.Always);
         ImGui.SetNextWindowSize(size, ImGuiCond.Always);
-        if (config.PinToTop && !contextMenuOpen) ImGui.SetNextWindowFocus();
+        if (config.PinToTop && !contextMenuOpen && !dialogOpen) ImGui.SetNextWindowFocus();
         ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, Vector2.Zero);
         ImGui.PushStyleVar(ImGuiStyleVar.WindowBorderSize, 0f);
         var flags = ImGuiWindowFlags.NoDecoration | ImGuiWindowFlags.NoBackground |
